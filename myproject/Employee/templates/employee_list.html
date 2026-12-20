@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Employee List</title>
+</head>
+<body>
+
+    <h1>Employee Management System</h1>
+
+    <h2>Employee List</h2>
+
+    <table border="1" cellpadding="10">
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Salary</th>
+            <th>Experience</th>
+            <th>Department</th>
+            <th>Details</th>
+        </tr>
+
+        {% for emp in employees %}
+        <tr>
+            <td>{{ emp.id }}</td>
+            <td>{{ emp.emp_name }}</td>
+            <td>{{ emp.emp_salary }}</td>
+            <td>{{ emp.emp_experience }}</td>
+            <td>{{ emp.department.dept_name }}</td>
+
+            <td>
+                <a href="/employees/details/{{ emp.id }}/">
+                    View Details
+                </a>
+            </td>
+        </tr>
+        {% endfor %}
+
+    </table>
+
+</body>
+</html>
